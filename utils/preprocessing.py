@@ -1,5 +1,5 @@
 """
-Custom preprocessing steps (empty for now).
+Custom preprocessing steps.
 
 This is the place for the extra image steps chosen after the experiments
 (for example noise reduction). Every step is a small function that
@@ -15,25 +15,19 @@ Doing them twice makes the predictions worse.
 ONLY add a step if the model was trained with it or if tests showed that it
 improves the results. A step the model never saw during training can hurt.
 
-How to add a step
------------------
-1. Write the function:
-
-       import cv2
-
-       def gaussian_blur(image):
-           return cv2.GaussianBlur(image, (3, 3), 0)
-
-2. Add it to the PIPELINE list below:
-
-       PIPELINE = [gaussian_blur]
-
-   Steps run from first to last. Restart the app after changing this file.
+Restart the app after changing this file.
 """
+import cv2
 import numpy as np
 
+
+def bilateral_filter(image):
+    """Same noise reduction used when preparing the training data (v3)."""
+    return cv2.bilateralFilter(image, d=5, sigmaColor=15, sigmaSpace=15)
+
+
 # Steps applied to every uploaded image, in order. Empty = no extra processing.
-PIPELINE = []
+PIPELINE = [bilateral_filter]
 
 
 def apply_preprocessing(image: np.ndarray) -> np.ndarray:
