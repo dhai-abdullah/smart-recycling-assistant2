@@ -7,8 +7,8 @@ from pathlib import Path
 BASE_DIR = Path(__file__).parent
 
 # ---------------------------------------------------------------- Model files
-MODEL_DIR = BASE_DIR
-MODEL_FILENAME = "best (3).pt"      # put your trained YOLOv8 weights in model/ with this name
+MODEL_DIR = BASE_DIR                # the model file is in the main folder, next to app.py
+MODEL_FILENAME = "best (3).pt"      # name of the trained YOLOv8 weights file
 
 # ---------------------------------------------------------------- Detection
 IMAGE_SIZE = 640                # same size used during training (imgsz=640)
