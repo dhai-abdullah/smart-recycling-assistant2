@@ -7,7 +7,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).parent
 
 # ---------------------------------------------------------------- Model files
-MODEL_DIR = BASE_DIR / "model"
+MODEL_DIR = BASE_DIR
 MODEL_FILENAME = "best (3).pt"      # put your trained YOLOv8 weights in model/ with this name
 
 # ---------------------------------------------------------------- Detection
