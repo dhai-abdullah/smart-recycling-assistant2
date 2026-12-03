@@ -168,8 +168,7 @@ def run_detection(uploaded) -> None:
             show_picture_in_upload_box(image)
             st.info(
                 f"🌱 {error}\n\n"
-                "Add the trained model file to the `model/` folder and restart the app. "
-                "See README.md for the exact steps."
+              "Add the trained model file next to app.py and restart the app. "
             )
             return
 
